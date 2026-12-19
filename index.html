@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirMetric - Smart Ventilation Advisor</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #d4fc79, #96e6a1);
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 40px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+h1 {
+    color: #2e7d32;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4caf50;
+}
+
+button {
+    padding: 14px 25px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #4caf50;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2e7d32;
+    transform: translateY(-2px);
+}
+
+.history-btn {
+    background: #2196f3;
+}
+
+.history-btn:hover {
+    background: #1565c0;
+}
+
+#result {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    display: none;
+}
+
+.good {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.warning {
+    background: #fff8e1;
+    color: #f57f17;
+}
+
+.danger {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #555;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 Smart Ventilation Advisor</h1>
+
+    <p class="subtitle">
+        Monitor your indoor air quality and get smart ventilation advice.
+    </p>
+
+    <h3>💨 Check Your CO₂ Level</h3>
+
+    <input
+        type="number"
+        id="co2"
+        min="0"
+        placeholder="Enter CO₂ level (ppm)"
+    >
+
+    <br>
+
+    <button onclick="checkAir()">
+        ✅ Check Air Quality
+    </button>
+
+    <button class="history-btn"
+        onclick="window.location.href='history.html'">
+        📋 View History
+    </button>
+
+    <p id="result" aria-live="polite"></p>
+
+    <div class="footer">
+        🌍 AirMetric | Environmental Monitoring System
+    </div>
+
+</div>
+
+<script>
+function checkAir() {
+    let co2Input = document.getElementById("co2");
+    let co2 = Number(co2Input.value);
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    if (co2Input.value.trim() === "" || !Number.isFinite(co2) || co2 < 0) {
+        result.innerText = "⚠️ Please enter a valid CO₂ level";
+        result.className = "warning";
+    }
+    else if (co2 > 1000) {
+        result.innerText = "🔴 High CO₂ Level! Open windows for 5 minutes.";
+        result.className = "danger";
+    }
+    else if (co2 > 800) {
+        result.innerText = "🟡 Moderate CO₂ Level. Improve ventilation.";
+        result.className = "warning";
+    }
+    else {
+        result.innerText = "🟢 Good Air Quality! No action needed.";
+        result.className = "good";
+    }
+}
+</script>
+
+</body>
+</html>
